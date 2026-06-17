@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦫 Capivaras — Os Melhores Animais do Mundo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="inicio">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">🦫 CAPIVARAS</h1>
+      <p class="hero-sub">Os Melhores Animais do Mundo — e a Ciência Prova</p>
+      <a href="#sobre" class="btn-hero">Descobrir por quê</a>
+    </div>
+    <!-- Capivara escondida -->
+    <img
+      src="CAPIVARAS IMAGEM/Capivara-dormindo.webp"
+      alt=""
+      class="capivara-escondida"
+      id="capivaraEscondida"
+      title="Psst... clique em mim!"
+    />
+  </header>
+
+  <!-- ===== NAVEGAÇÃO ===== -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#sobre">Por que são as melhores?</a></li>
+      <li><a href="#contador">Contador em Tempo Real</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#jogo">Jogo</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== SOBRE ===== -->
+  <section class="section" id="sobre">
+    <div class="container">
+      <h2 class="section-title">Por que Capivaras são os Melhores Animais?</h2>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">😌</div>
+          <h3>Paz Total</h3>
+          <p>Capivaras são incrivelmente pacíficas. Elas convivem com praticamente qualquer animal — jacarés, macacos, pássaros e até humanos — sem conflitos. São o símbolo vivo da harmonia.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>Sociais por Natureza</h3>
+          <p>Vivem em grupos de 10 a 20 indivíduos com estrutura social complexa. Compartilham cuidados com os filhotes, se protegem mutuamente e nunca deixam um companheiro para trás.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌊</div>
+          <h3>Nadadores de Elite</h3>
+          <p>Com pés levemente palmados, as capivaras são excelentes nadadoras. Conseguem ficar submersas por até 5 minutos para escapar de predadores — uma habilidade de sobrevivência impressionante.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌿</div>
+          <h3>Ecologicamente Essenciais</h3>
+          <p>Como herbívoros, controlam a vegetação aquática e terrestre. Suas fezes fertilizam o solo e alimentam peixes. São verdadeiros engenheiros do ecossistema pantaneiro e amazônico.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h3>Surpreendentemente Inteligentes</h3>
+          <p>Capivaras aprendem rapidamente, reconhecem rostos humanos e demonstram memória espacial avançada. Estudos mostram que se adaptam a ambientes urbanos com facilidade notável.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌍</div>
+          <h3>Maiores Roedores do Mundo</h3>
+          <p>Com até 65 kg e 1,3 m de comprimento, a capivara é o maior roedor vivo do planeta. Apesar do tamanho, são gentis, dóceis e raramente agressivas — poder com elegância.</p>
+        </div>
+      </div>
+
+      <div class="destaque-box">
+        <img src="CAPIVARAS IMAGEM/capivara-animais-pantanal.jpg" alt="Capivara no Pantanal" class="destaque-img" />
+        <div class="destaque-texto">
+          <h3>A Rainha do Pantanal</h3>
+          <p>
+            No Pantanal brasileiro — o maior wetland tropical do mundo — a capivara reina absoluta. Ela é a espécie mais abundante de mamífero da região, com populações que chegam a
+            <strong>3,5 milhões de indivíduos</strong> apenas nesse bioma.
+          </p>
+          <p>
+            Cientistas a chamam de <em>"espécie-chave"</em>: sua presença regula toda a cadeia alimentar local. Jacarés, onças e anacondas dependem dela para sobreviver. Sem a capivara, o ecossistema entra em colapso.
+          </p>
+          <p>
+            Além disso, a capivara tornou-se um fenômeno cultural no Brasil e no mundo. Memes, documentários e até pesquisas acadêmicas celebram sua incrível capacidade de simplesmente <strong>não se importar com nada</strong> — e isso é inspirador.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTADOR EM TEMPO REAL ===== -->
+  <section class="section section-dark" id="contador">
+    <div class="container">
+      <h2 class="section-title light">Capivaras no Mundo — Agora</h2>
+      <p class="section-sub light">Estimativa em tempo real baseada na população global conhecida</p>
+
+      <div class="contador-wrapper">
+        <div class="contador-principal">
+          <div class="contador-numero" id="contadorNumero">0</div>
+          <div class="contador-label">capivaras estimadas no mundo</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statBrasil">0</div>
+            <div class="stat-label">🇧🇷 No Brasil</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statPantanal">0</div>
+            <div class="stat-label">🌿 No Pantanal</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statNascidas">0</div>
+            <div class="stat-label">🐣 Nascidas hoje</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statHoje">0</div>
+            <div class="stat-label">⏱️ Neste momento</div>
+          </div>
+        </div>
+
+        <div class="contador-info">
+          <p>📊 A população global de capivaras é estimada em <strong>~20 milhões</strong> de indivíduos, com a maior concentração na América do Sul. A taxa de crescimento é de aproximadamente <strong>1 filhote a cada 4 segundos</strong> no mundo inteiro.</p>
+          <div class="barra-progresso">
+            <div class="barra-fill" id="barraFill"></div>
+          </div>
+          <p class="barra-label">Crescimento populacional estimado hoje</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERIA ===== -->
+  <section class="section" id="galeria">
+    <div class="container">
+      <h2 class="section-title">Galeria das Rainhas</h2>
+      <div class="galeria-grid">
+        <div class="galeria-item">
+          <img src="CAPIVARAS IMAGEM/Capivara-dormindo.webp" alt="Capivara dormindo" />
+          <div class="galeria-caption">A Arte do Descanso</div>
+        </div>
+        <div class="galeria-item">
+          <img src="CAPIVARAS IMAGEM/capivara-animais-pantanal.jpg" alt="Capivara no Pantanal" />
+          <div class="galeria-caption">Rainha do Pantanal</div>
+        </div>
+        <div class="galeria-item">
+          <img src="CAPIVARAS IMAGEM/2c.webp" alt="Capivara" />
+          <div class="galeria-caption">Pura Tranquilidade</div>
+        </div>
+        <div class="galeria-item">
+          <img src="CAPIVARAS IMAGEM/images.jpeg" alt="Capivara" />
+          <div class="galeria-caption">Simplesmente Perfeita</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FATOS RÁPIDOS ===== -->
+  <section class="section section-verde" id="fatos">
+    <div class="container">
+      <h2 class="section-title light">Fatos Rápidos</h2>
+      <div class="fatos-lista">
+        <div class="fato">🦷 Dentes que crescem continuamente — nunca param de crescer</div>
+        <div class="fato">🌡️ Regulam temperatura mergulhando na água</div>
+        <div class="fato">👶 Filhotes nascem já com olhos abertos e prontos para nadar</div>
+        <div class="fato">🔊 Comunicam-se com cliques, assobios e latidos</div>
+        <div class="fato">⚖️ Podem pesar até 91 kg — o maior roedor do mundo</div>
+        <div class="fato">🐊 Dormem ao lado de jacarés sem medo algum</div>
+        <div class="fato">🌱 São herbívoras — comem capim, frutas e plantas aquáticas</div>
+        <div class="fato">🏃 Correm até 35 km/h quando necessário</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JOGO FLAPPY CAPIVARA ===== -->
+  <section class="section section-jogo" id="jogo">
+    <div class="container">
+      <h2 class="section-title">🎮 Flappy Capivara</h2>
+      <p class="section-sub">Ajude a capivara a desviar dos obstáculos! Pressione <strong>Espaço</strong> ou clique para pular.</p>
+
+      <div class="jogo-wrapper">
+        <div class="jogo-info">
+          <span>Pontuação: <strong id="pontuacao">0</strong></span>
+          <span>Recorde: <strong id="recorde">0</strong></span>
+        </div>
+        <canvas id="jogoCanvas" width="480" height="550"></canvas>
+        <div class="jogo-overlay" id="jogoOverlay">
+          <div class="jogo-overlay-content">
+            <div class="jogo-overlay-emoji">🦫</div>
+            <h3 id="jogoTitulo">Flappy Capivara</h3>
+            <p id="jogoMensagem">Pressione Espaço ou clique para começar!</p>
+            <button class="btn-jogo" id="btnJogo">Jogar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>🦫 Feito com amor pelas capivaras do Brasil</p>
+      <p class="footer-sub">As capivaras não pedem muito — apenas respeito, água e capim.</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL DE VÍDEO ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h3 class="modal-titulo">🦫 Você encontrou a capivara secreta!</h3>
+      <div class="video-wrapper">
+        <iframe
+          id="videoFrame"
+          src=""
+          title="Capivara Secreta"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,701 @@
+/* =============================================
+   CAPIVARA SITE — style.css
+   ============================================= */
+
+/* ── RESET & BASE ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --caramel:    #c8813a;
+  --caramel-d:  #a0622a;
+  --verde:      #3a7d44;
+  --verde-d:    #2d6035;
+  --agua:       #4a9eca;
+  --agua-d:     #2e7aa8;
+  --escuro:     #1a1a2e;
+  --texto:      #2c2c2c;
+  --claro:      #fdf8f0;
+  --cinza:      #f0ebe0;
+  --branco:     #ffffff;
+  --sombra:     0 4px 24px rgba(0,0,0,0.15);
+  --radius:     16px;
+  --font-main:  'Segoe UI', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--texto);
+  background: var(--claro);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cinza); }
+::-webkit-scrollbar-thumb { background: var(--caramel); border-radius: 4px; }
+
+/* ── TIPOGRAFIA ── */
+h1, h2, h3 { font-weight: 800; line-height: 1.2; }
+p { margin-bottom: 0.9em; }
+a { color: inherit; text-decoration: none; }
+
+/* ── CONTAINER ── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── SEÇÕES ── */
+.section {
+  padding: 80px 0;
+}
+.section-dark {
+  background: var(--escuro);
+  color: var(--branco);
+}
+.section-verde {
+  background: var(--verde);
+  color: var(--branco);
+}
+.section-jogo {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: var(--branco);
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 12px;
+  color: var(--caramel-d);
+}
+.section-title.light { color: #f5d08a; }
+
+.section-sub {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 48px;
+}
+.section-sub.light { color: #ccc; }
+
+/* =============================================
+   HERO
+   ============================================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    url('CAPIVARAS IMAGEM/capivara-animais-pantanal.jpg') center center / cover no-repeat;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(26, 26, 46, 0.75) 0%,
+    rgba(200, 129, 58, 0.45) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--branco);
+  padding: 40px 20px;
+  animation: fadeInDown 1s ease;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 10vw, 7rem);
+  letter-spacing: 4px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  margin-bottom: 16px;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+  opacity: 0.9;
+  margin-bottom: 32px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.btn-hero {
+  display: inline-block;
+  background: var(--caramel);
+  color: var(--branco);
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px rgba(200,129,58,0.5);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.btn-hero:hover {
+  background: var(--caramel-d);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(200,129,58,0.6);
+}
+
+/* ── CAPIVARA ESCONDIDA ── */
+.capivara-escondida {
+  position: absolute;
+  bottom: 12px;
+  right: 18px;
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 50%;
+  opacity: 0.15;
+  cursor: pointer;
+  transition: opacity 0.4s, transform 0.4s;
+  z-index: 3;
+  filter: blur(1px);
+  border: 3px solid rgba(255,255,255,0.2);
+}
+.capivara-escondida:hover {
+  opacity: 0.9;
+  transform: scale(1.15);
+  filter: blur(0);
+}
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(26, 26, 46, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--caramel);
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 12px 20px;
+}
+
+.navbar ul li a {
+  color: #ccc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+  letter-spacing: 0.5px;
+}
+.navbar ul li a:hover {
+  background: var(--caramel);
+  color: var(--branco);
+}
+
+/* =============================================
+   CARDS
+   ============================================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.card {
+  background: var(--branco);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  box-shadow: var(--sombra);
+  border-top: 4px solid var(--caramel);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.18);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  color: var(--caramel-d);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 0;
+}
+
+/* ── DESTAQUE ── */
+.destaque-box {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  background: var(--branco);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--sombra);
+  flex-wrap: wrap;
+}
+
+.destaque-img {
+  width: 320px;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+.destaque-texto {
+  flex: 1;
+  min-width: 240px;
+}
+
+.destaque-texto h3 {
+  font-size: 1.6rem;
+  color: var(--caramel-d);
+  margin-bottom: 16px;
+}
+
+.destaque-texto p {
+  color: #444;
+  font-size: 1rem;
+}
+
+/* =============================================
+   CONTADOR
+   ============================================= */
+.contador-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.contador-principal {
+  text-align: center;
+  animation: pulse 2s infinite;
+}
+
+.contador-numero {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 900;
+  color: #f5d08a;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+  text-shadow: 0 0 30px rgba(245, 208, 138, 0.4);
+  transition: color 0.3s;
+}
+
+.contador-label {
+  font-size: 1.1rem;
+  color: #aaa;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  padding: 24px 16px;
+  text-align: center;
+  transition: background 0.3s;
+}
+.stat-box:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f5d08a;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-top: 6px;
+}
+
+.contador-info {
+  max-width: 700px;
+  text-align: center;
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.contador-info p {
+  color: #ccc;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+.barra-progresso {
+  height: 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.barra-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--verde), #f5d08a);
+  border-radius: 6px;
+  transition: width 1s linear;
+}
+
+.barra-label {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0;
+}
+
+/* =============================================
+   GALERIA
+   ============================================= */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.galeria-item {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  aspect-ratio: 4/3;
+  cursor: zoom-in;
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+  display: block;
+}
+
+.galeria-item:hover img {
+  transform: scale(1.08);
+}
+
+.galeria-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  color: var(--branco);
+  padding: 20px 16px 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.galeria-item:hover .galeria-caption {
+  transform: translateY(0);
+}
+
+/* =============================================
+   FATOS
+   ============================================= */
+.fatos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.fato {
+  background: rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-left: 4px solid #f5d08a;
+  transition: background 0.2s, transform 0.2s;
+}
+.fato:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateX(4px);
+}
+
+/* =============================================
+   JOGO
+   ============================================= */
+.jogo-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.jogo-info {
+  display: flex;
+  gap: 32px;
+  font-size: 1.1rem;
+  color: #ccc;
+}
+
+.jogo-info strong {
+  color: #f5d08a;
+  font-size: 1.3rem;
+}
+
+#jogoCanvas {
+  border-radius: var(--radius);
+  box-shadow: 0 0 40px rgba(74, 158, 202, 0.3);
+  display: block;
+  max-width: 100%;
+  cursor: pointer;
+  border: 2px solid rgba(74, 158, 202, 0.3);
+}
+
+.jogo-overlay {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  max-width: 100%;
+  height: 550px;
+  background: rgba(10, 10, 30, 0.88);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+.jogo-overlay-content {
+  text-align: center;
+  color: var(--branco);
+  padding: 32px;
+}
+
+.jogo-overlay-emoji {
+  font-size: 5rem;
+  margin-bottom: 12px;
+  animation: bounce 1s infinite alternate;
+}
+
+.jogo-overlay-content h3 {
+  font-size: 2rem;
+  color: #f5d08a;
+  margin-bottom: 10px;
+}
+
+.jogo-overlay-content p {
+  color: #ccc;
+  margin-bottom: 24px;
+}
+
+.btn-jogo {
+  background: var(--caramel);
+  color: var(--branco);
+  border: none;
+  padding: 14px 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 4px 16px rgba(200,129,58,0.5);
+}
+.btn-jogo:hover {
+  background: var(--caramel-d);
+  transform: scale(1.05);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  background: var(--escuro);
+  color: #aaa;
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 2px solid var(--caramel);
+}
+
+.footer p {
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.footer-sub {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* =============================================
+   MODAL DE VÍDEO
+   ============================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.ativo {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background: var(--escuro);
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 560px;
+  width: 95%;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  border: 2px solid var(--caramel);
+  animation: zoomIn 0.3s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+.modal-close:hover {
+  color: var(--branco);
+  transform: rotate(90deg);
+}
+
+.modal-titulo {
+  color: #f5d08a;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 177.78%; /* 9:16 para Shorts */
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+/* =============================================
+   ANIMAÇÕES
+   ============================================= */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.02); }
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-14px); }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes floatUp {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+}
+
+/* =============================================
+   RESPONSIVIDADE
+   ============================================= */
+@media (max-width: 768px) {
+  .destaque-box {
+    flex-direction: column;
+    padding: 24px;
+  }
+  .destaque-img {
+    width: 100%;
+  }
+  .navbar ul {
+    gap: 2px;
+  }
+  .navbar ul li a {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+  .jogo-overlay {
+    width: 95vw;
+    height: 500px;
+  }
+  #jogoCanvas {
+    width: 95vw;
+    height: 500px;
+  }
+}
